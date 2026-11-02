@@ -69,7 +69,7 @@ https://github.com/InvadingOctopus/comedot-media
 
 ## Versions
 
-Version Name:	4.8.0.10.42
+Version Name:	4.8.0.100.42
 	First 3 numbers: Godot version
 	4th: Godot Dev/Beta/RC where <10 = Dev, 10-90 = Beta, 91+ = RC, 100 = release
 	5th: The Comedot release during that Godot version, in jumps of cool numbers like 42 → 69 → 420 → 666 etc.
