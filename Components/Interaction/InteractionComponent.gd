@@ -48,8 +48,8 @@ extends AreaContactComponent
 ## Used by [method updateIndicator] to automatically update the [member interactionIndicator] if it's a [Label]
 ## TIP: For more detailed instructions, use [member description]
 @export var text: String:
-	set = setText # Use a separate function for the setter to let subclasses override it
-
+	get = getText, set = setText # Use separate functions to let subclasses override
+	
 ## An optional detailed description of the interaction to display in the UI, different from the [member text]
 ## Example: "Chopping a tree requires an Axe and grants 2 Wood"
 ## If the [member interactionIndicator] is a [Control] then its [member Control.tooltip_text] is also set to this string.
@@ -88,6 +88,11 @@ func setIsEnabled(newValue: bool) -> void:
 	# TBD: Toggle `Area2D.monitoring`?
 	super.setIsEnabled(newValue)
 	updateIndicator()
+
+## Returns [member text]
+## May be overridden by subclasses to customize what text they represent, such as delegating to a [Label] etc.
+func getText() -> String:
+	return text 
 
 ## Sets [member text] and updates the [member interactionIndicator] if this component is ready.
 ## May be overridden by subclasses to customize how their text is displayed.
